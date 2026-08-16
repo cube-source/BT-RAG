@@ -1,8 +1,6 @@
 # Data & large files
-data/
-*.json
-!package*.json
-threaded.json
+data/*
+!data/rag_ingestion_template.json
 *.parquet
 *.csv
 *.tsv

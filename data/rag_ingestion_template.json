@@ -1,0 +1,16 @@
+[
+  {
+    "thread_id": 0,
+    "thread_title": "String: Enter the title of the thread here",
+    "text": "String: Enter the full text content of the thread here. Preserve line breaks using \\n for proper formatting.",
+    "authors": [
+      "String: Author Name"
+    ],
+    "characters": [
+      "String: Keyword/Entity 1",
+      "String: Keyword/Entity 2"
+    ],
+    "time_start": 0,
+    "time_end": 0
+  }
+]
