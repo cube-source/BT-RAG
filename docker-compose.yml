@@ -1,0 +1,46 @@
+services:
+  chroma:
+    image: chromadb/chroma:1.5.9
+    container_name: bt-rag-chroma
+    environment:
+      - IS_PERSISTENT=TRUE
+      - ANONYMIZED_TELEMETRY=FALSE
+      - CHROMA_HOST_ADDR=0.0.0.0
+      - CHROMA_HOST_PORT=8000
+      - CHROMA_WORKERS=1
+      - CHROMA_TIMEOUT_KEEP_ALIVE=30
+    volumes:
+      - bt-rag-chroma-data:/data
+    ports:
+      - "18002:8000"
+    restart: unless-stopped
+    networks:
+      - bt-rag-net
+
+  bt-rag:
+    build: .
+    container_name: bt-rag-api
+    ports:
+      - "18001:8000"
+    volumes:
+      - ./app:/app:Z          # <-- added :Z
+      - ./data:/data:Z        # <-- added :Z
+    environment:
+      - CHROMA_HOST=chroma
+      - CHROMA_PORT=8000
+      - COLLECTION_NAME=bt_forum
+      - LLM_API=${LLM_API:-http://192.100.110.28:8081/v1/chat/completions}
+      - EMBEDDING_MODEL=all-MiniLM-L6-v2
+    depends_on:
+      - chroma
+    restart: unless-stopped
+    networks:
+      - bt-rag-net
+
+volumes:
+  bt-rag-chroma-data:
+
+networks:
+  bt-rag-net:
+    name: bt-rag-net
+    driver: bridge
